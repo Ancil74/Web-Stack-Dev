@@ -1,0 +1,68 @@
+{
+  "games": [
+    {
+      "id": 1,
+      "name": "Russian Roulette",
+      "description": "Pull the trigger and see if your luck saves you.",
+      "players": "2-5 players",
+      "status": "playable",
+      "link": "RussRoul.html",
+      "price": 9.99,
+      "releaseDate": "2025-06-15"
+    },
+    {
+      "id": 2,
+      "name": "Brain Embiggenator",
+      "description": "Determine the size of your brain with this GK Quiz.",
+      "players": "single player",
+      "status": "playable",
+      "link": "BrainEmbig.html",
+      "price": 14.99,
+      "releaseDate": "2025-03-20"
+    },
+    {
+      "id": 3,
+      "name": "Game3",
+      "description": "Coming soon.",
+      "players": null,
+      "status": "comingsoon",
+      "link": "#",
+      "price": null,
+      "releaseDate": "2026-02-14"
+    }
+  ],
+  "upcomingGames": [
+    "Snake",
+    "Chess",
+    "Riding Mayhem",
+    "Space Invaders",
+    "Dungeon Diggers"
+  ],
+  "popularGames": [
+    "Rogue Slayer",
+    "Cyberpunk Racers",
+    "Russian Roulette",
+    "Brain Embiggenator",
+    "Baker's Dream"
+  ],
+  "carousel": [
+    {
+      "id": 1,
+      "image": "images/Gallery/Bike.png",
+      "alt": "Cool Bike",
+      "caption": "Most hyped game finally announces release date: <b>Neon HellRiders</b>"
+    },
+    {
+      "id": 2,
+      "image": "images/Gallery/Mt Fuji ig.png",
+      "alt": "Clarity",
+      "caption": "<b>Lone Fuji Cottage</b> gets nominated for <br>\"<i>Most Beautiful Web-Based Game</i>\""
+    },
+    {
+      "id": 3,
+      "image": "images/Gallery/Beacon Teddy.png",
+      "alt": "Found it",
+      "caption": "Players praise <b>Magical Teddy's Forest Ventures</b> for the unexpectedly complex and well-made storyline"
+    }
+  ]
+}

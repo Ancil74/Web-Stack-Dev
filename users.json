@@ -1,0 +1,56 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "john@example.com",
+      "name": "John Doe",
+      "age": 25,
+      "gender": "Male",
+      "preferences": [
+        "Action",
+        "Adventure"
+      ],
+      "comments": "Great site!",
+      "guardian": false
+    },
+    {
+      "id": 2,
+      "email": "jane@example.com",
+      "name": "Jane Smith",
+      "age": 28,
+      "gender": "Female",
+      "preferences": [
+        "Strategy",
+        "Adventure"
+      ],
+      "comments": "Love the games!",
+      "guardian": false
+    },
+    {
+      "id": 1771784273805,
+      "email": "samillon@gmail.com",
+      "name": "sam",
+      "age": 19,
+      "gender": "Female",
+      "preferences": [
+        "Action",
+        "Adventure"
+      ],
+      "comments": "So professional",
+      "guardian": false
+    },
+    {
+      "id": 1772601250887,
+      "email": "jjhampson@gmail.com",
+      "name": "hamperson",
+      "age": 32,
+      "gender": "Male",
+      "preferences": [
+        "Action",
+        "Strategy"
+      ],
+      "comments": "Love the range here",
+      "guardian": false
+    }
+  ]
+}

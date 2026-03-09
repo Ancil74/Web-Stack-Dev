@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html ng-app="pinnacleApp">
+    <head>
+        <title>Pinnacle Games</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <link rel="stylesheet" href="styles.css">
+        
+        <style>
+            .click-button {
+                background-color: #4CAF50; border: none; color: white; padding: 20px 40px;
+                font-size: 20px; cursor: pointer; border-radius: 10px;
+                transition: transform 0.1s, background-color 0.2s;
+            }
+            .click-button:active { transform: scale(1.1); background-color: #45a049; }
+            .click-button:hover { background-color: #45a049; }
+            .counter { margin-top: 20px; font-size: 24px; }
+            .reset-button { margin-top: 10px; }
+            .nav-lonk { margin: 50px; text-decoration: none; color: #333; font-weight: bold; }
+            .nav-lonk:hover { color: #4CAF50; }
+            #display-results {
+                margin-top: 20px; padding: 15px; border: 1px solid #ccc;
+                border-radius: 5px; background-color: #f9f9f9; min-height: 50px;
+            }
+            
+            /* --- Parallax CSS --- */
+            .parallax-container {
+                background-image: url("images/Panel 1.png");
+                min-height: 350px; 
+                background-attachment: fixed;
+                background-position: center 100%;
+                background-repeat: no-repeat;
+                background-size: cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-shadow: 2px 2px 4px #000000;
+            }
+
+            .parallax-title {
+                background-color: rgba(255, 255, 255, 0.8);
+                padding: 20px;
+                border-radius: 10px;
+                font-size: 3em;
+                font-weight: bold;
+            }
+            
+            /* Focus state styling */
+            .form-focus {
+                box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+            }
+            
+            /* Hover state for games table */
+            .game-row:hover {
+                background-color: lightyellow !important;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body ng-controller="GameController">
+        <div class="parallax-container">
+            <h1 class="parallax-title">Welcome to Pinnacle Games!</h1>
+        </div>
+
+        <nav style="text-align: center; padding: 15px; background-color: #f0f0f0; border-bottom: 1px solid #ccc; position: sticky; top: 0; z-index: 1000;">
+            <a href="#" class="nav-lonk">Home</a>
+            <a href="#game-section" class="nav-lonk">Games</a>
+            <a href="#signup-form" class="nav-lonk">Sign Up</a>
+            <a href="#display-results" class="nav-lonk">View Details</a>
+        </nav>
+
+        <div class="row align-items-center my-4">
+
+            <div class="col-lg-5">
+                <div class="text-center">
+                    <div class="p-3 my-3 border rounded-3 bg-light d-inline-block">
+                        <p>The Peak of Gaming</p>
+                        
+                        <button type="button" 
+                                class="click-button" 
+                                ng-click="incrementClick()"
+                                ng-mouseover="onMouseEnter()"
+                                ng-mouseleave="onMouseLeave()">
+                            Click Me!
+                        </button>
+                        
+                        <div class="counter" id="click-counter">
+                            Clicks: {{clickCount}}
+                        </div>
+                        
+                        <button type="button" 
+                                class="btn btn-danger reset-button" 
+                                ng-click="resetClick()">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="col-lg-7">
+                <div id="imageCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded">
+                        <div class="carousel-item" 
+                             ng-repeat="item in carouselItems" 
+                             ng-class="{active: $first}">
+                            <img ng-src="{{item.image}}" alt="{{item.alt}}" class="d-block w-100">
+                            <div class="carousel-caption d-none d-md-block text-dark bg-light bg-opacity-75 rounded">
+                                <h5 ng-bind-html="item.caption"></h5>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+            <hr id="game-section">
+            <h2 class="text-center">Select a game from the table below</h2>
+            
+            <!-- Game Filter and Sort Controls -->
+            <div class="container my-3">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input type="text" 
+                               class="form-control" 
+                               ng-model="gameFilter"
+                               placeholder="Search games by name...">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="btn-group w-100" role="group">
+                            <button type="button" 
+                                    class="btn btn-outline-secondary"
+                                    ng-click="setSortBy('price')"
+                                    ng-class="{active: sortBy === 'price'}">
+                                Sort by Price
+                            </button>
+                            <button type="button" 
+                                    class="btn btn-outline-secondary"
+                                    ng-click="setSortBy('releaseDate')"
+                                    ng-class="{active: sortBy === 'releaseDate'}">
+                                Sort by Date
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            
+            <div class="d-flex justify-content-center align-items-center flex-wrap gap-3 my-3">
+                <img src="images/Controller-removebg-preview.png" alt="Controller Left" width="150" class="d-none d-lg-block">
+    
+                <div class="gamestable" style="flex-basis: 700px; flex-grow: 1;">
+                    <table>
+                        <thead class="table-light">
+                            <tr style="background-color:lightblue">
+                                <th>Game</th>
+                                <th>Description</th>
+                                <th>Players</th>
+                                <th>Price</th>
+                                <th>Release Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="game in games | filter:{name: gameFilter} | orderBy:sortBy:sortReverse" 
+                                ng-style="{backgroundColor: game.status === 'playable' ? 'lightgreen' : 'lightcoral'}"
+                                class="game-row"
+                                ng-mouseover="onMouseEnter(game)"
+                                ng-mouseleave="onMouseLeave(game)">
+                                <td>{{ game.name | uppercase }}</td>
+                                <td>{{ game.description }}</td>
+                                <td>{{ game.players }}</td>
+                                <td>{{ game.price | currency }}</td>
+                                <td>{{ game.releaseDate | date:'MMM dd, yyyy' }}</td>
+                                <td>
+                                    <a ng-if="game.status === 'playable'" 
+                                       href="{{game.link}}" 
+                                       target="_blank" 
+                                       class="btn btn-success">
+                                        <i class="fas fa-play"></i> Play Now
+                                    </a>
+                                    <button ng-if="game.status === 'comingsoon'" 
+                                            class="btn btn-secondary" 
+                                            disabled>
+                                        <i class="fas fa-stop"></i> Nothing Here Yet
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <img src="images/Controller_right-removebg-preview.png" alt="Controller Right" width="150" class="d-none d-lg-block">
+            </div>
+
+            <hr>
+
+            <div class="row d-flex justify-content-center align-items-start my-4">
+                <div class="col-12 col-md-5">
+                    <h2 class="text-center" style="margin-top: 30px;">Upcoming Games</h2>
+                    <ul style="margin-left: 60px;">
+                        <li ng-repeat="game in upcomingGames">{{ game | uppercase }}</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2 d-none d-md-block text-center">
+                     <img src="images/circuit no-bg.png" alt="List Divider" width="200" style="margin-top: 30px;">
+                </div>
+
+                <div class="col-12 col-md-5">
+                    <h2 class="text-center" style="margin-top: 30px;">Most Popular Now</h2>
+                    <ol style="margin-left: 240px;">
+                        <li ng-repeat="game in popularGames">{{ game | uppercase }}</li>
+                    </ol>
+                </div>
+            </div>
+
+            <hr>
+            
+            <div class="text-center">
+                <h2><i>Sign up to receive updates about everything we add to the catalogue</i></h2>
+            </div>
+            
+            <form id="signup-form" 
+                  class="mx-auto signup-form" 
+                  style="max-width: 600px;"
+                  ng-submit="submitSignup()">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email:</label>
+                    <input type="email" 
+                           class="form-control" 
+                           ng-model="signupForm.email"
+                           ng-focus="onFieldFocus('email')"
+                           ng-blur="onFieldBlur('email')"
+                           ng-class="{form-focus: focusedField === 'email'}"
+                           placeholder="example@gmail.com" 
+                           required>
+                </div>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Username:</label>
+                    <input type="text" 
+                           class="form-control" 
+                           ng-model="signupForm.name"
+                           ng-focus="onFieldFocus('name')"
+                           ng-blur="onFieldBlur('name')"
+                           ng-class="{form-focus: focusedField === 'name'}"
+                           placeholder="Name" 
+                           required>
+                </div>
+                <div class="mb-3">
+                    <label for="age" class="form-label">Age:</label>
+                    <input type="number" 
+                           class="form-control" 
+                           ng-model="signupForm.age"
+                           ng-focus="onFieldFocus('age')"
+                           ng-blur="onFieldBlur('age')"
+                           ng-class="{form-focus: focusedField === 'age'}"
+                           min="13" 
+                           max="99" 
+                           placeholder="13-99" 
+                           required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Gender:</label><br>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" 
+                               type="radio" 
+                               ng-model="signupForm.gender" 
+                               value="Male" 
+                               id="genderMale">
+                        <label class="form-check-label" for="genderMale">Male</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" 
+                               type="radio" 
+                               ng-model="signupForm.gender" 
+                               value="Female" 
+                               id="genderFemale">
+                        <label class="form-check-label" for="genderFemale">Female</label>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Preferences:</label><br>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               ng-model="signupForm.preferences.action" 
+                               id="prefAction">
+                        <label class="form-check-label" for="prefAction">Action</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               ng-model="signupForm.preferences.adventure" 
+                               id="prefAdventure">
+                        <label class="form-check-label" for="prefAdventure">Adventure</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               ng-model="signupForm.preferences.strategy" 
+                               id="prefStrategy">
+                        <label class="form-check-label" for="prefStrategy">Strategy</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               ng-model="signupForm.preferences.luck" 
+                               id="prefLuck">
+                        <label class="form-check-label" for="prefLuck">Luck</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="comments" class="form-label">Comments or Suggestions?</label>
+                    <textarea class="form-control" 
+                              ng-model="signupForm.comments"
+                              ng-focus="onFieldFocus('comments')"
+                              ng-blur="onFieldBlur('comments')"
+                              ng-class="{form-focus: focusedField === 'comments'}"
+                              rows="4" 
+                              placeholder="THIS IS THE BEST GAME SITE EVER"></textarea>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" 
+                           type="checkbox" 
+                           ng-model="signupForm.guardian" 
+                           id="guardianCheck">
+                    <label class="form-check-label" for="guardianCheck">Guardian Consent (if under 18)</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register</button>
+                <button type="reset" class="btn btn-secondary" ng-click="signupForm = {preferences: {}}">Reset</button>
+            </form>
+            <hr>
+            <div class="text-center">
+                <p>To view your details, please enter your email below</p>
+                <form id="display-form" 
+                      class="d-flex justify-content-center" 
+                      style="max-width: 400px; margin: auto;"
+                      ng-submit="getDetails()">
+                    <input type="email" 
+                           ng-model="detailsEmail"
+                           ng-focus="onFieldFocus('detailsEmail')"
+                           ng-blur="onFieldBlur('detailsEmail')"
+                           ng-class="{form-focus: focusedField === 'detailsEmail'}"
+                           class="form-control me-2" 
+                           placeholder="Enter your email" 
+                           required>
+                    <input type="submit" class="btn btn-outline-primary" value="View Details">
+                </form>
+                <div id="display-results" class="text-start mx-auto" style="max-width: 600px; display: block; margin-top: 20px;">
+                    <div ng-if="!userDetails && !displayError">
+                        <p class="text-muted text-center">Your details will appear here...</p>
+                    </div>
+                    
+                    <div ng-if="displayError" class="alert alert-warning" role="alert">
+                        {{displayError}}
+                    </div>
+                    
+                    <div ng-if="userDetails" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">User Details</h5>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label><strong>Email:</strong></label>
+                                    <p class="form-control-plaintext"><code>{{ userDetails.email | lowercase }}</code></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label><strong>Username:</strong></label>
+                                    <input type="text" 
+                                           class="form-control" 
+                                           ng-model="userDetails.name"
+                                           ng-focus="onFieldFocus('name')"
+                                           ng-blur="onFieldBlur('name')"
+                                           ng-class="{form-focus: focusedField === 'name'}">
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label><strong>Age at Registration:</strong></label>
+                                    <p class="form-control-plaintext">{{ userDetails.age | number }} years old</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <label><strong>Gender:</strong></label>
+                                    <p class="form-control-plaintext">{{ userDetails.gender }}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><strong>Preferences:</strong></label>
+                                <p class="form-control-plaintext">
+                                    <span ng-repeat="pref in userDetails.preferences" class="badge bg-info me-2">{{ pref }}</span>
+                                    <span ng-if="userDetails.preferences.length === 0" class="text-muted">None selected</span>
+                                </p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><strong>Comments:</strong></label>
+                                <textarea class="form-control" 
+                                          ng-model="userDetails.comments"
+                                          ng-focus="onFieldFocus('comments')"
+                                          ng-blur="onFieldBlur('comments')"
+                                          ng-class="{form-focus: focusedField === 'comments'}"
+                                          rows="3"></textarea>
+                            </div>
+                            
+                            <div class="d-flex justify-content-center gap-2">
+                                <button type="button" 
+                                        class="btn btn-success"
+                                        ng-click="updateUser(userDetails.email)">
+                                    <i class="fas fa-save"></i> Update
+                                </button>
+                                <button type="button" 
+                                        class="btn btn-danger"
+                                        ng-click="deleteUser(userDetails.email)">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                                <button type="button" 
+                                        class="btn btn-secondary"
+                                        ng-click="userDetails = null; detailsEmail = ''">
+                                    <i class="fas fa-times"></i> Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </div> 
+
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-sanitize.min.js"></script>
+        <script>
+            // Create the AngularJS application
+            var app = angular.module('pinnacleApp', ['ngSanitize']);
+        </script>
+        <script src="app.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

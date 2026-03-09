@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Russian Roulette</title>
+    <style>
+        body {
+            background-color: darkred;
+            text-align: center;
+            color: white;
+        }
+        button {
+            height: 150px;
+            width: 450px;
+            margin: 50px;
+            font-size: 50px;
+            font-weight: bold;
+            background-color: red;
+        }
+        .container {
+            background-image: url('images/buckshot.jpg');
+            background-size: cover;
+        }
+        button:hover {
+            background-color: darkred;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<center>
+    <h1>TEST YOUR LUCK HERE!</h1>
+    <h2><u>Click one of the trigger buttons below to play Russian Roulette!</u></h2>
+    <p>Any trauma caused to you by the contents of this game is not our responsibility</p>
+    <hr>
+    <div class="container">
+        <button class="trigger">PULL THE TRIGGER</button>
+        <button class="trigger">PULL THE TRIGGER</button>
+        <button class="trigger">PULL THE TRIGGER</button>
+        <button class="trigger">PULL THE TRIGGER</button>
+        <button class="trigger">PULL THE TRIGGER</button>
+        <button class="trigger">PULL THE TRIGGER</button>
+        <br>
+    </div>
+    <hr>
+    <marquee scrollamount="30"><h1>ALL THE BEST!</h1></marquee>
+</center>
+
+<script>
+
+const SURVIVE = 'images/Lab1 images/survived.jpg';
+const DEATH = 'images/Lab1 images/Jeff.jpg';
+const buttons = document.querySelectorAll('.trigger');
+const playAgain = document.getElementById('playAgain');
+
+
+function shuffle() {
+const deathIndex = Math.floor(Math.random() * buttons.length);
+buttons.forEach((btn, i) => {
+btn.onclick = () => {
+if (i === deathIndex) window.location.href = DEATH;
+else window.open(SURVIVE, '_blank');
+};
+});
+}
+
+
+shuffle();
+
+</script>
+</body>
+</html>
