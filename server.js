@@ -36,7 +36,7 @@ app.use(express.static(__dirname));
 const pool = mysql.createPool({
     host: 'localhost',
     user: 'root',
-    password: 'P@ss123',
+    password: '----------',
     database: 'pinnacle',
     waitForConnections: true,
     connectionLimit: 10,
